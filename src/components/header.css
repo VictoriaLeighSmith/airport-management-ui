@@ -1,0 +1,13 @@
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+  padding: 10px 80px;
+  border-bottom: 1px solid black;
+}
+
+.navbar-links-container {
+  display: flex;
+  gap: 20px;
+}
