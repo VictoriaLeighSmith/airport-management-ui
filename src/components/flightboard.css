@@ -1,0 +1,50 @@
+.flight-board-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.flight-board-buttons button {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid #dce1e6;
+  border-radius: 6px;
+  background: white;
+}
+
+.flight-board-buttons button[aria-pressed="true"] {
+  background: #e5f0fa;
+  border-color: #8baeca;
+}
+
+.flight-table-card {
+  overflow: auto;
+  border: 1px solid #dce1e6;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+}
+
+.flight-table {
+  width: 100%;
+  table-layout: fixed;
+  min-width: 30rem;
+  border-collapse: collapse;
+}
+
+.flight-table th:nth-child(2) {
+  width: 36%;
+}
+
+.flight-table th,
+.flight-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.flight-table thead {
+  background: #f2f5f8;
+}
+
+.flight-table tbody tr {
+  border-top: 1px solid #e6eaee;
+}

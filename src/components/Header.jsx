@@ -9,13 +9,13 @@ function Header() {
           <div className="navbar-logo-container">
             <Link to="/" className="logo-home-link">
               {/* Swap the text for a cute logo */}
-              HOME
+              Home
             </Link>
           </div>
 
           <div className="navbar-links-container">
             <Link to="/flights" className="navbar-links">
-              Flight Board
+              Flights
             </Link>
             <Link to="/admin">Admin</Link>
           </div>
