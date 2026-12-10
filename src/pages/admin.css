@@ -1,0 +1,56 @@
+.admin-page {
+  max-width: 68rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.admin-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.admin-buttons button {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid #dce1e6;
+  border-radius: 6px;
+  background: white;
+}
+
+.admin-buttons button[aria-pressed="true"] {
+  background: #e5f0fa;
+  border-color: #8baeca;
+}
+
+.admin-table-card {
+  overflow: auto;
+  border: 1px solid #dce1e6;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+}
+
+.admin-table {
+  width: 100%;
+  table-layout: fixed;
+  min-width: 30rem;
+  border-collapse: collapse;
+}
+
+.admin-table th:nth-child(2) {
+  width: 36%;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.admin-table thead {
+  background: #f2f5f8;
+}
+
+.admin-table tbody tr {
+  border-top: 1px solid #e6eaee;
+}
