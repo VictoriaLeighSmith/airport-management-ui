@@ -1,7 +1,11 @@
+import "./footer.css";
+
 function Footer() {
   return (
     <footer>
-      <p>FOOTER</p>
+      <div className="footer-container">
+        <p>FOOTER</p>
+      </div>
     </footer>
   );
 }
