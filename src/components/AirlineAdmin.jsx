@@ -83,7 +83,7 @@ function AirlineAdmin() {
 
   return (
     <section>
-      <h1>Airlines</h1>
+      <h2>Airlines</h2>
 
       {showAddForm ? (
         <form onSubmit={handleAddAirline}>
