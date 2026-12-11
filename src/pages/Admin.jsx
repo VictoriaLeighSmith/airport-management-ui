@@ -1,6 +1,9 @@
 import { useState } from "react";
 import AirlineAdmin from "../components/AirlineAdmin";
 import AircraftAdmin from "../components/AircraftAdmin";
+import CityAdmin from "../components/CityAdmin";
+import AirportAdmin from "../components/AirportAdmin";
+import GateAdmin from "../components/GateAdmin";
 import "./admin.css";
 
 function Admin() {
@@ -36,10 +39,11 @@ function Admin() {
 
       {activeSection === "Airlines" && <AirlineAdmin />}
       {activeSection === "Aircraft" && <AircraftAdmin />}
+      {activeSection === "Cities" && <CityAdmin />}
+      {activeSection === "Airports" && <AirportAdmin />}
+      {activeSection === "Gates" && <GateAdmin />}
 
-      {activeSection !== "Airlines" && activeSection !== "Aircraft" && (
-        <h2>{activeSection}</h2>
-      )}
+      {activeSection === "Flights" && <h2>Flights</h2>}
     </section>
   );
 }
