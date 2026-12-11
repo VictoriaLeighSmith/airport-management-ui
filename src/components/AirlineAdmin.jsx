@@ -82,9 +82,7 @@ function AirlineAdmin() {
   }
 
   return (
-    <section>
-      <h2>Airlines</h2>
-
+    <section aria-label="Airlines">
       {showAddForm ? (
         <form onSubmit={handleAddAirline}>
           <label>
@@ -112,7 +110,11 @@ function AirlineAdmin() {
           {saveError && <p role="alert">{saveError}</p>}
         </form>
       ) : (
-        <button type="button" onClick={() => setShowAddForm(true)}>
+        <button
+          type="button"
+          className="admin-add-button"
+          onClick={() => setShowAddForm(true)}
+        >
           Add Airline
         </button>
       )}

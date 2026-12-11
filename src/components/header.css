@@ -1,13 +1,82 @@
+@font-face {
+  font-family: "Embolism Spark";
+  src: url("../assets/fonts/Embolism\ Spark.ttf") format("truetype");
+  font-display: swap;
+}
+
+.navbar {
+  padding: 1.25rem 1rem;
+  margin-top: 20px;
+}
+
 .navbar-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 80px;
-  padding: 10px 80px;
-  border-bottom: 1px solid black;
+  gap: 1rem;
+
+  max-width: 68rem;
+  min-height: 64px;
+  margin-inline: auto;
+  padding: 1rem clamp(1.25rem, 4vw, 2.75rem);
+
+  background-color: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(16px) saturate(125%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 32px -8px rgba(64, 48, 106, 0.24);
+
+  border-radius: 999px;
 }
 
 .navbar-links-container {
   display: flex;
-  gap: 20px;
+  gap: 25px;
+}
+
+.navbar-links-container .navbar-links {
+  position: relative;
+  font-family: "Figtree";
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  color: black;
+  text-decoration: none;
+}
+
+.navbar-logo-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar-logo-container .logo-home-link {
+  font-family: "Embolism Spark";
+  letter-spacing: 1px;
+  font-size: 35px;
+  color: black;
+  text-decoration: none;
+}
+
+.navbar-logo-container .airplane-icon {
+  width: 50px;
+  height: 50px;
+}
+
+.navbar-links::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.navbar-links:hover::after,
+.navbar-links:focus-visible::after {
+  transform: scaleX(1);
 }
