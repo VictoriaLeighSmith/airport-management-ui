@@ -4,7 +4,7 @@ function Footer() {
   return (
     <footer>
       <div className="footer-container">
-        <p>FOOTER</p>
+        <p>&copy; 2026 Victoria Smith and Megan Hickey</p>
       </div>
     </footer>
   );

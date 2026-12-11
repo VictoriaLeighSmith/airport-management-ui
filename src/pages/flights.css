@@ -1,5 +1,44 @@
 .flights-page {
+  font-family: "Barlow", sans-serif;
   max-width: 68rem;
-  margin: 2rem auto;
+  margin: 1rem auto 2rem;
   padding: 0 1rem;
+}
+
+.flights-page h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.airport-picker {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.airport-picker select {
+  appearance: none;
+  font: inherit;
+  padding: 0.35rem 2.25rem 0.45rem 0.9rem;
+  border: 1px solid #d8cde9;
+  border-radius: 12px;
+  background-color: #faf7ff;
+  color: #493665;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23493665' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 0.65rem;
+}
+
+.airport-picker select:focus {
+  outline: none;
+}
+
+.airport-picker select:focus-visible {
+  border-color: #c5b3dd;
 }

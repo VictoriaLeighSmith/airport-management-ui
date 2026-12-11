@@ -1,25 +1,97 @@
 .admin-page {
   max-width: 68rem;
-  margin: 2rem auto;
+  margin: 1rem auto 2rem;
   padding: 0 1rem;
+  font-family: "Barlow", sans-serif;
+}
+
+.admin-page h1,
+.admin-page h2,
+.admin-table th {
+  font-family: "Outfit", sans-serif;
+}
+
+.admin-page h1 {
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.admin-page h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 0.65rem;
 }
 
 .admin-buttons {
   display: flex;
-  gap: 0.5rem;
-  margin: 1rem 0;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1.25rem;
 }
 
-.admin-buttons button {
-  padding: 0.5rem 0.85rem;
-  border: 1px solid #dce1e6;
-  border-radius: 6px;
-  background: white;
+.admin-page button {
+  font-family: inherit;
+  letter-spacing: 1px;
+  padding: 9px 20px 11px;
+  border: 1px solid #d8cde9;
+  border-radius: 999px;
+  background: #faf7ff;
+  color: black;
+  cursor: pointer;
 }
 
-.admin-buttons button[aria-pressed="true"] {
-  background: #e5f0fa;
-  border-color: #8baeca;
+.admin-buttons button[aria-pressed="true"],
+.admin-page button[type="submit"] {
+  background: #301a4b;
+  border-color: #301a4b;
+  color: white;
+}
+
+.admin-page .admin-add-button {
+  display: block;
+  margin: 0 0 0.75rem auto;
+  border-color: #a73570;
+  border-radius: 10px;
+  background-color: #a73570;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.admin-page form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.admin-page form h2,
+.admin-page form [role="alert"] {
+  flex-basis: 100%;
+}
+
+.admin-page form h2 {
+  margin-bottom: 0;
+}
+
+.admin-page form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 100%;
+}
+
+.admin-page form input,
+.admin-page form select {
+  max-width: 100%;
+  font: inherit;
+  padding: 0.35rem 0.9rem 0.45rem;
+  border: 1px solid #d8cde9;
+  border-radius: 12px;
+  background-color: #faf7ff;
+  color: #301a4b;
 }
 
 .admin-table-card {
@@ -45,6 +117,17 @@
 .admin-table td {
   padding: 0.75rem 1rem;
   text-align: left;
+}
+
+.admin-table th,
+.admin-table td:first-child:not([colspan]) {
+  font-weight: 600;
+}
+
+.admin-table td button {
+  margin: 0.125rem 0.375rem 0.125rem 0;
+  padding: 0.25rem 0.65rem 0.35rem;
+  letter-spacing: normal;
 }
 
 .admin-table thead {

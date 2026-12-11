@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./flightboard.css";
 
-function FlightBoard({ departures, arrivals }) {
+function FlightBoard({ departures, arrivals, airportPicker }) {
   const [view, setView] = useState("arrivals");
 
   const isArrivals = view === "arrivals";
@@ -9,22 +9,26 @@ function FlightBoard({ departures, arrivals }) {
 
   return (
     <>
-      <div className="flight-board-buttons">
-        <button
-          type="button"
-          aria-pressed={isArrivals}
-          onClick={() => setView("arrivals")}
-        >
-          Arrivals
-        </button>
+      <div className="flight-board-controls">
+        {airportPicker}
 
-        <button
-          type="button"
-          aria-pressed={!isArrivals}
-          onClick={() => setView("departures")}
-        >
-          Departures
-        </button>
+        <div className="flight-board-buttons">
+          <button
+            type="button"
+            aria-pressed={isArrivals}
+            onClick={() => setView("arrivals")}
+          >
+            Arrivals
+          </button>
+
+          <button
+            type="button"
+            aria-pressed={!isArrivals}
+            onClick={() => setView("departures")}
+          >
+            Departures
+          </button>
+        </div>
       </div>
 
       <div className="flight-table-card">

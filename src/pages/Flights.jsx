@@ -50,31 +50,28 @@ function Flights() {
 
   return (
     <section className="flights-page">
-      <div className="flights-page-header">
-        <h1>Flight Board</h1>
-
-        <label>
-          Airport
-          <select
-            value={selectedAirportID}
-            onChange={(event) =>
-              setSelectedAirportID(Number(event.target.value))
-            }
-          >
-            {airportOptions.map((airport) => {
-              return (
-                <option key={airport.id} value={airport.id}>
-                  {airport.name} ({airport.code})
-                </option>
-              );
-            })}
-          </select>
-        </label>
-      </div>
+      <h2>Flight Board</h2>
 
       <FlightBoard
         departures={selectedBoard.departures}
         arrivals={selectedBoard.arrivals}
+        airportPicker={
+          <label className="airport-picker">
+            Select an airport:
+            <select
+              value={selectedAirportID}
+              onChange={(event) =>
+                setSelectedAirportID(Number(event.target.value))
+              }
+            >
+              {airportOptions.map((airport) => (
+                <option key={airport.id} value={airport.id}>
+                  {airport.name} ({airport.code})
+                </option>
+              ))}
+            </select>
+          </label>
+        }
       />
     </section>
   );

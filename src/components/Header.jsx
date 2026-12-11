@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "./header.css";
+import airplaneIcon from "../assets/icons/airplane.png";
 
 function Header() {
   return (
@@ -8,8 +9,7 @@ function Header() {
         <div className="navbar-container">
           <div className="navbar-logo-container">
             <Link to="/" className="logo-home-link">
-              {/* Swap the text for a cute logo */}
-              Home
+              Airside
             </Link>
           </div>
 
@@ -17,7 +17,9 @@ function Header() {
             <Link to="/flights" className="navbar-links">
               Flights
             </Link>
-            <Link to="/admin">Admin</Link>
+            <Link to="/admin" className="navbar-links">
+              Admin
+            </Link>
           </div>
         </div>
       </nav>
