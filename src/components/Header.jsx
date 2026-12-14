@@ -1,14 +1,16 @@
 import { Link } from "react-router-dom";
 import "./header.css";
+import paperPlane from "../assets/icons/paper-plane.png";
 
 function Header() {
   return (
-    <header>
+    <header className="site-header">
       <nav className="navbar">
         <div className="navbar-container">
           <div className="navbar-logo-container">
             <Link to="/" className="logo-home-link">
-              Airside
+              <img src={paperPlane} alt="" className="airplane-icon" />
+              AirSide
             </Link>
           </div>
 
