@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import "./header.css";
-import airplaneIcon from "../assets/icons/airplane.png";
 
 function Header() {
   return (

@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react";
-import EditAirportForm from "./EditAirportForm";
+import { useState, useEffect, useRef } from "react";
 
 function AirportAdmin() {
   const [airports, setAirports] = useState([]);
@@ -8,9 +7,10 @@ function AirportAdmin() {
   const [code, setCode] = useState("");
   const [cityId, setCityId] = useState("");
   const [saveError, setSaveError] = useState("");
-  const [showAddForm, setShowAddForm] = useState(false);
   const [deleteError, setDeleteError] = useState("");
-  const [airportToEdit, setAirportToEdit] = useState(null);
+  const [editingAirportId, setEditingAirportId] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const airportDialog = useRef(null);
 
   useEffect(() => {
     async function loadAirports() {
@@ -32,13 +32,32 @@ function AirportAdmin() {
     loadCities();
   }, []);
 
-  async function handleAddAirport(event) {
-    event.preventDefault();
+  function openAirportDialog(airport = null) {
+    if (isSaving) return;
+
+    setEditingAirportId(airport?.id ?? null);
+    setName(airport?.name ?? "");
+    setCode(airport?.code ?? "");
+    setCityId(String(airport?.city?.id ?? ""));
     setSaveError("");
+    airportDialog.current.showModal();
+  }
+
+  async function handleSaveAirport(event) {
+    event.preventDefault();
+    if (isSaving) return;
+
+    setSaveError("");
+    setIsSaving(true);
+
+    const isEditing = editingAirportId !== null;
+    const url = isEditing
+      ? `/api/airports/${editingAirportId}`
+      : "/api/airports";
 
     try {
-      const response = await fetch("/api/airports", {
-        method: "POST",
+      const response = await fetch(url, {
+        method: isEditing ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
@@ -52,21 +71,21 @@ function AirportAdmin() {
       }
 
       const savedAirport = await response.json();
-      setAirports((currentAirports) => [...currentAirports, savedAirport]);
 
-      closeAddForm();
-    } catch (error) {
-      setSaveError(error.message);
+      setAirports((currentAirports) =>
+        isEditing
+          ? currentAirports.map((airport) =>
+              airport.id === editingAirportId ? savedAirport : airport,
+            )
+          : [...currentAirports, savedAirport],
+      );
+
+      airportDialog.current?.close();
+    } catch {
+      setSaveError("Could not save airport.");
+    } finally {
+      setIsSaving(false);
     }
-  }
-
-  function handleAirportUpdated(updatedAirport) {
-    setAirports((currentAirports) =>
-      currentAirports.map((airport) =>
-        airport.id === updatedAirport.id ? updatedAirport : airport,
-      ),
-    );
-    setAirportToEdit(null);
   }
 
   async function handleDeleteAirport(airport) {
@@ -89,20 +108,22 @@ function AirportAdmin() {
     }
   }
 
-  function closeAddForm() {
-    setShowAddForm(false);
-    setName("");
-    setCode("");
-    setCityId("");
-    setSaveError("");
-  }
-
   return (
     <section>
-      <h2>Airports</h2>
+      <button
+        type="button"
+        className="admin-add-button"
+        onClick={() => openAirportDialog()}
+      >
+        Add Airport
+      </button>
 
-      {showAddForm ? (
-        <form onSubmit={handleAddAirport}>
+      <dialog ref={airportDialog} aria-labelledby="airport-dialog-title">
+        <h2 id="airport-dialog-title">
+          {editingAirportId === null ? "Add Airport" : "Edit Airport"}
+        </h2>
+
+        <form onSubmit={handleSaveAirport}>
           <label>
             Airport Name
             <input
@@ -137,30 +158,19 @@ function AirportAdmin() {
             </select>
           </label>
 
-          <button type="submit">Save Airport</button>
-          <button type="button" onClick={closeAddForm}>
-            Cancel
+          {saveError && <p role="alert">{saveError}</p>}
+
+          <button type="submit" disabled={isSaving}>
+            {isSaving ? "Saving…" : "Save Airport"}
           </button>
 
-          {saveError && <p role="alert">{saveError}</p>}
+          <button type="button" onClick={() => airportDialog.current.close()}>
+            Cancel
+          </button>
         </form>
-      ) : (
-        <button type="button" onClick={() => setShowAddForm(true)}>
-          Add Airport
-        </button>
-      )}
+      </dialog>
 
       {deleteError && <p role="alert">{deleteError}</p>}
-
-      {airportToEdit && (
-        <EditAirportForm
-          key={airportToEdit.id}
-          airport={airportToEdit}
-          cities={cities}
-          onSaved={handleAirportUpdated}
-          onCancel={() => setAirportToEdit(null)}
-        />
-      )}
 
       <div className="admin-table-card">
         <table className="admin-table">
@@ -187,7 +197,7 @@ function AirportAdmin() {
                   <td>
                     <button
                       type="button"
-                      onClick={() => setAirportToEdit(airport)}
+                      onClick={() => openAirportDialog(airport)}
                     >
                       Edit
                     </button>

@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react";
-import EditGateForm from "./EditGateForm";
+import { useState, useEffect, useRef } from "react";
 
 function GateAdmin() {
   const [gates, setGates] = useState([]);
@@ -7,9 +6,10 @@ function GateAdmin() {
   const [gateNumber, setGateNumber] = useState("");
   const [airportId, setAirportId] = useState("");
   const [saveError, setSaveError] = useState("");
-  const [showAddForm, setShowAddForm] = useState(false);
   const [deleteError, setDeleteError] = useState("");
-  const [gateToEdit, setGateToEdit] = useState(null);
+  const [editingGateId, setEditingGateId] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const gateDialog = useRef(null);
 
   useEffect(() => {
     async function loadGates() {
@@ -31,13 +31,29 @@ function GateAdmin() {
     loadAirports();
   }, []);
 
-  async function handleAddGate(event) {
-    event.preventDefault();
+  function openGateDialog(gate = null) {
+    if (isSaving) return;
+
+    setEditingGateId(gate?.id ?? null);
+    setGateNumber(gate?.gateNumber ?? "");
+    setAirportId(String(gate?.airport?.id ?? ""));
     setSaveError("");
+    gateDialog.current.showModal();
+  }
+
+  async function handleSaveGate(event) {
+    event.preventDefault();
+    if (isSaving) return;
+
+    setSaveError("");
+    setIsSaving(true);
+
+    const isEditing = editingGateId !== null;
+    const url = isEditing ? `/api/gates/${editingGateId}` : "/api/gates";
 
     try {
-      const response = await fetch("/api/gates", {
-        method: "POST",
+      const response = await fetch(url, {
+        method: isEditing ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           gateNumber,
@@ -50,21 +66,21 @@ function GateAdmin() {
       }
 
       const savedGate = await response.json();
-      setGates((currentGates) => [...currentGates, savedGate]);
 
-      closeAddForm();
-    } catch (error) {
-      setSaveError(error.message);
+      setGates((currentGates) =>
+        isEditing
+          ? currentGates.map((gate) =>
+              gate.id === editingGateId ? savedGate : gate,
+            )
+          : [...currentGates, savedGate],
+      );
+
+      gateDialog.current?.close();
+    } catch {
+      setSaveError("Could not save gate.");
+    } finally {
+      setIsSaving(false);
     }
-  }
-
-  function handleGateUpdated(updatedGate) {
-    setGates((currentGates) =>
-      currentGates.map((gate) =>
-        gate.id === updatedGate.id ? updatedGate : gate,
-      ),
-    );
-    setGateToEdit(null);
   }
 
   async function handleDeleteGate(gate) {
@@ -77,7 +93,9 @@ function GateAdmin() {
         method: "DELETE",
       });
 
-      if (!response.ok) throw new Error("Could not delete gate.");
+      if (!response.ok) {
+        throw new Error("Could not delete gate.");
+      }
 
       setGates((currentGates) =>
         currentGates.filter((current) => current.id !== gate.id),
@@ -87,19 +105,22 @@ function GateAdmin() {
     }
   }
 
-  function closeAddForm() {
-    setShowAddForm(false);
-    setGateNumber("");
-    setAirportId("");
-    setSaveError("");
-  }
-
   return (
     <section>
-      <h2>Gates</h2>
+      <button
+        type="button"
+        className="admin-add-button"
+        onClick={() => openGateDialog()}
+      >
+        Add Gate
+      </button>
 
-      {showAddForm ? (
-        <form onSubmit={handleAddGate}>
+      <dialog ref={gateDialog} aria-labelledby="gate-dialog-title">
+        <h2 id="gate-dialog-title">
+          {editingGateId === null ? "Add Gate" : "Edit Gate"}
+        </h2>
+
+        <form onSubmit={handleSaveGate}>
           <label>
             Gate Number
             <input
@@ -125,30 +146,19 @@ function GateAdmin() {
             </select>
           </label>
 
-          <button type="submit">Save Gate</button>
-          <button type="button" onClick={closeAddForm}>
-            Cancel
+          {saveError && <p role="alert">{saveError}</p>}
+
+          <button type="submit" disabled={isSaving}>
+            {isSaving ? "Saving…" : "Save Gate"}
           </button>
 
-          {saveError && <p role="alert">{saveError}</p>}
+          <button type="button" onClick={() => gateDialog.current.close()}>
+            Cancel
+          </button>
         </form>
-      ) : (
-        <button type="button" onClick={() => setShowAddForm(true)}>
-          Add Gate
-        </button>
-      )}
+      </dialog>
 
       {deleteError && <p role="alert">{deleteError}</p>}
-
-      {gateToEdit && (
-        <EditGateForm
-          key={gateToEdit.id}
-          gate={gateToEdit}
-          airports={airports}
-          onSaved={handleGateUpdated}
-          onCancel={() => setGateToEdit(null)}
-        />
-      )}
 
       <div className="admin-table-card">
         <table className="admin-table">
@@ -171,7 +181,7 @@ function GateAdmin() {
                   <td>{gate.gateNumber}</td>
                   <td>{gate.airport?.name ?? "Unassigned"}</td>
                   <td>
-                    <button type="button" onClick={() => setGateToEdit(gate)}>
+                    <button type="button" onClick={() => openGateDialog(gate)}>
                       Edit
                     </button>
 

@@ -1,55 +1,77 @@
-import { useState, useEffect } from "react";
-import EditAirlineForm from "./EditAirlineForm";
+import { useState, useEffect, useRef } from "react";
 
 function AirlineAdmin() {
   const [airlines, setAirlines] = useState([]);
   const [name, setName] = useState("");
   const [airlineCode, setAirlineCode] = useState("");
   const [saveError, setSaveError] = useState("");
-  const [showAddForm, setShowAddForm] = useState(false);
   const [deleteError, setDeleteError] = useState("");
-  const [airlineToEdit, setAirlineToEdit] = useState(null);
+  const [editingAirlineId, setEditingAirlineId] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const airlineDialog = useRef(null);
 
   useEffect(() => {
     async function loadAirlines() {
       const response = await fetch("/api/airlines");
-      const airlinesFromAPI = await response.json();
+      const airlinesFromApi = await response.json();
 
-      setAirlines(airlinesFromAPI);
+      setAirlines(airlinesFromApi);
     }
 
     loadAirlines();
   }, []);
 
-  async function handleAddAirline(event) {
-    event.preventDefault();
+  function openAirlineDialog(airline = null) {
+    if (isSaving) return;
+
+    setEditingAirlineId(airline?.id ?? null);
+    setName(airline?.name ?? "");
+    setAirlineCode(airline?.airlineCode ?? "");
     setSaveError("");
 
+    airlineDialog.current.showModal();
+  }
+
+  async function handleSaveAirline(event) {
+    event.preventDefault();
+
+    if (isSaving) return;
+
+    setSaveError("");
+    setIsSaving(true);
+
+    const isEditing = editingAirlineId !== null;
+    const url = isEditing
+      ? `/api/airlines/${editingAirlineId}`
+      : "/api/airlines";
+
     try {
-      const response = await fetch("/api/airlines", {
-        method: "POST",
+      const response = await fetch(url, {
+        method: isEditing ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, airlineCode }),
       });
 
       if (!response.ok) {
-        throw new Error(`Could not save airline.`);
+        throw new Error("Could not save airline.");
       }
 
       const savedAirline = await response.json();
-      setAirlines((currentAirlines) => [...currentAirlines, savedAirline]);
 
-      closeAddForm();
-    } catch (error) {
-      setSaveError(error.message);
+      setAirlines((currentAirlines) =>
+        isEditing
+          ? currentAirlines.map((airline) =>
+              airline.id === editingAirlineId ? savedAirline : airline,
+            )
+          : [...currentAirlines, savedAirline],
+      );
+
+      airlineDialog.current?.close();
+    } catch {
+      setSaveError("Could not save airline.");
+    } finally {
+      setIsSaving(false);
     }
-  }
-
-  function closeAddForm() {
-    setShowAddForm(false);
-    setName("");
-    setAirlineCode("");
-    setSaveError("");
   }
 
   async function handleDeleteAirline(airline) {
@@ -72,19 +94,22 @@ function AirlineAdmin() {
     }
   }
 
-  function handleAirlineUpdated(updatedAirline) {
-    setAirlines((currentAirlines) =>
-      currentAirlines.map((airline) =>
-        airline.id === updatedAirline.id ? updatedAirline : airline,
-      ),
-    );
-    setAirlineToEdit(null);
-  }
-
   return (
     <section aria-label="Airlines">
-      {showAddForm ? (
-        <form onSubmit={handleAddAirline}>
+      <button
+        type="button"
+        className="admin-add-button"
+        onClick={() => openAirlineDialog()}
+      >
+        Add Airline
+      </button>
+
+      <dialog ref={airlineDialog} aria-labelledby="airline-dialog-title">
+        <h2 id="airline-dialog-title">
+          {editingAirlineId === null ? "Add Airline" : "Edit Airline"}
+        </h2>
+
+        <form onSubmit={handleSaveAirline}>
           <label>
             Airline Name
             <input
@@ -103,32 +128,19 @@ function AirlineAdmin() {
             />
           </label>
 
-          <button type="submit">Save Airline</button>
-          <button type="button" onClick={closeAddForm}>
+          {saveError && <p role="alert">{saveError}</p>}
+
+          <button type="submit" disabled={isSaving}>
+            {isSaving ? "Saving…" : "Save Airline"}
+          </button>
+
+          <button type="button" onClick={() => airlineDialog.current.close()}>
             Cancel
           </button>
-          {saveError && <p role="alert">{saveError}</p>}
         </form>
-      ) : (
-        <button
-          type="button"
-          className="admin-add-button"
-          onClick={() => setShowAddForm(true)}
-        >
-          Add Airline
-        </button>
-      )}
+      </dialog>
 
       {deleteError && <p role="alert">{deleteError}</p>}
-
-      {airlineToEdit && (
-        <EditAirlineForm
-          key={airlineToEdit.id}
-          airline={airlineToEdit}
-          onSaved={handleAirlineUpdated}
-          onCancel={() => setAirlineToEdit(null)}
-        />
-      )}
 
       <div className="admin-table-card">
         <table className="admin-table">
@@ -153,7 +165,7 @@ function AirlineAdmin() {
                   <td>
                     <button
                       type="button"
-                      onClick={() => setAirlineToEdit(airline)}
+                      onClick={() => openAirlineDialog(airline)}
                     >
                       Edit
                     </button>
