@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react";
-import EditCityForm from "./EditCityForm";
+import { useState, useEffect, useRef } from "react";
 
 function CityAdmin() {
   const [cities, setCities] = useState([]);
@@ -7,9 +6,10 @@ function CityAdmin() {
   const [province, setProvince] = useState("");
   const [population, setPopulation] = useState("");
   const [saveError, setSaveError] = useState("");
-  const [showAddForm, setShowAddForm] = useState(false);
   const [deleteError, setDeleteError] = useState("");
-  const [cityToEdit, setCityToEdit] = useState(null);
+  const [editingCityId, setEditingCityId] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const cityDialog = useRef(null);
 
   useEffect(() => {
     async function loadCities() {
@@ -22,13 +22,30 @@ function CityAdmin() {
     loadCities();
   }, []);
 
-  async function handleAddCity(event) {
-    event.preventDefault();
+  function openCityDialog(city = null) {
+    if (isSaving) return;
+
+    setEditingCityId(city?.id ?? null);
+    setName(city?.name ?? "");
+    setProvince(city?.province ?? "");
+    setPopulation(String(city?.population ?? ""));
     setSaveError("");
+    cityDialog.current.showModal();
+  }
+
+  async function handleSaveCity(event) {
+    event.preventDefault();
+    if (isSaving) return;
+
+    setSaveError("");
+    setIsSaving(true);
+
+    const isEditing = editingCityId !== null;
+    const url = isEditing ? `/api/cities/${editingCityId}` : "/api/cities";
 
     try {
-      const response = await fetch("/api/cities", {
-        method: "POST",
+      const response = await fetch(url, {
+        method: isEditing ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
@@ -42,21 +59,21 @@ function CityAdmin() {
       }
 
       const savedCity = await response.json();
-      setCities((currentCities) => [...currentCities, savedCity]);
 
-      closeAddForm();
-    } catch (error) {
-      setSaveError(error.message);
+      setCities((currentCities) =>
+        isEditing
+          ? currentCities.map((city) =>
+              city.id === editingCityId ? savedCity : city,
+            )
+          : [...currentCities, savedCity],
+      );
+
+      cityDialog.current?.close();
+    } catch {
+      setSaveError("Could not save city.");
+    } finally {
+      setIsSaving(false);
     }
-  }
-
-  function handleCityUpdated(updatedCity) {
-    setCities((currentCities) =>
-      currentCities.map((city) =>
-        city.id === updatedCity.id ? updatedCity : city,
-      ),
-    );
-    setCityToEdit(null);
   }
 
   async function handleDeleteCity(city) {
@@ -69,7 +86,9 @@ function CityAdmin() {
         method: "DELETE",
       });
 
-      if (!response.ok) throw new Error("Could not delete city.");
+      if (!response.ok) {
+        throw new Error("Could not delete city.");
+      }
 
       setCities((currentCities) =>
         currentCities.filter((current) => current.id !== city.id),
@@ -79,20 +98,22 @@ function CityAdmin() {
     }
   }
 
-  function closeAddForm() {
-    setShowAddForm(false);
-    setName("");
-    setProvince("");
-    setPopulation("");
-    setSaveError("");
-  }
-
   return (
     <section>
-      <h2>Cities</h2>
+      <button
+        type="button"
+        className="admin-add-button"
+        onClick={() => openCityDialog()}
+      >
+        Add City
+      </button>
 
-      {showAddForm ? (
-        <form onSubmit={handleAddCity}>
+      <dialog ref={cityDialog} aria-labelledby="city-dialog-title">
+        <h2 id="city-dialog-title">
+          {editingCityId === null ? "Add City" : "Edit City"}
+        </h2>
+
+        <form onSubmit={handleSaveCity}>
           <label>
             City Name
             <input
@@ -122,29 +143,19 @@ function CityAdmin() {
             />
           </label>
 
-          <button type="submit">Save City</button>
-          <button type="button" onClick={closeAddForm}>
-            Cancel
+          {saveError && <p role="alert">{saveError}</p>}
+
+          <button type="submit" disabled={isSaving}>
+            {isSaving ? "Saving…" : "Save City"}
           </button>
 
-          {saveError && <p role="alert">{saveError}</p>}
+          <button type="button" onClick={() => cityDialog.current.close()}>
+            Cancel
+          </button>
         </form>
-      ) : (
-        <button type="button" onClick={() => setShowAddForm(true)}>
-          Add City
-        </button>
-      )}
+      </dialog>
 
       {deleteError && <p role="alert">{deleteError}</p>}
-
-      {cityToEdit && (
-        <EditCityForm
-          key={cityToEdit.id}
-          city={cityToEdit}
-          onSaved={handleCityUpdated}
-          onCancel={() => setCityToEdit(null)}
-        />
-      )}
 
       <div className="admin-table-card">
         <table className="admin-table">
@@ -169,7 +180,7 @@ function CityAdmin() {
                   <td>{city.province}</td>
                   <td>{city.population}</td>
                   <td>
-                    <button type="button" onClick={() => setCityToEdit(city)}>
+                    <button type="button" onClick={() => openCityDialog(city)}>
                       Edit
                     </button>
 

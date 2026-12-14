@@ -208,11 +208,7 @@ function FlightsAdmin() {
         Add Flight
       </button>
 
-      <dialog
-        ref={flightDialog}
-        className="flight-form-dialog"
-        aria-labelledby="flight-dialog-title"
-      >
+      <dialog ref={flightDialog} aria-labelledby="flight-dialog-title">
         <h2 id="flight-dialog-title">
           {editingFlightId === null ? "Add Flight" : "Edit Flight"}
         </h2>
