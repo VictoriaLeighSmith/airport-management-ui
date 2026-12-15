@@ -52,11 +52,38 @@
 .admin-page .admin-add-button {
   display: block;
   margin: 0 0 0.75rem auto;
-  border-color: #a73570;
+  padding: 0.7rem 1.2rem 0.82rem;
+  border: 0;
   border-radius: 10px;
-  background-color: #a73570;
+  background: linear-gradient(110deg, #682c68, #a73570);
   color: white;
+  font-size: 0.85rem;
   letter-spacing: 1px;
+  box-shadow: 0 6px 14px rgba(104, 44, 104, 0.22);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.admin-page .admin-add-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 18px rgba(104, 44, 104, 0.28);
+}
+
+.admin-page dialog button[type="submit"] {
+  transition: transform 160ms ease;
+}
+
+.admin-page dialog button[type="submit"]:enabled:hover {
+  transform: translateY(-2px);
+}
+
+.admin-page dialog button[type="button"] {
+  transition: background-color 160ms ease;
+}
+
+.admin-page dialog button[type="button"]:hover {
+  background-color: #eee5f7;
 }
 
 .admin-page form {
@@ -96,10 +123,10 @@
 
 .admin-table-card {
   overflow: auto;
-  border: 1px solid #dce1e6;
+  border: 1px solid rgb(73 52 93 / 22%);
   border-radius: 12px;
-  background: white;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+  background: rgb(255 255 255 / 55%);
+  box-shadow: 0 10px 24px rgb(48 26 75 / 12%);
 }
 
 .admin-table {
@@ -119,6 +146,10 @@
   text-align: left;
 }
 
+.admin-table th {
+  letter-spacing: 0.5px;
+}
+
 .admin-table th,
 .admin-table td:first-child:not([colspan]) {
   font-weight: 600;
@@ -128,10 +159,24 @@
   margin: 0.125rem 0.375rem 0.125rem 0;
   padding: 0.25rem 0.65rem 0.35rem;
   letter-spacing: normal;
+  transition: background-color 160ms ease;
+}
+
+.admin-table td button:first-of-type:hover {
+  background-color: #eee5f7;
+}
+
+.admin-table td button + button {
+  color: #8d345c;
+}
+
+.admin-table td button + button:hover {
+  background-color: #f8e8ee;
 }
 
 .admin-table thead {
-  background: #f2f5f8;
+  background: #49345d;
+  color: #faf7ff;
 }
 
 .admin-table tbody tr {

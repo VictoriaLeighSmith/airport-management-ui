@@ -1,0 +1,67 @@
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 2rem;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 6vw, 5rem) 1rem;
+  padding-top: clamp(1.5rem, 5vw, 4rem);
+}
+
+.home-hero h1 {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1;
+  color: #301a4b;
+}
+
+.home-hero p {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.home-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.2rem 0.82rem;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #682c68, #a73570);
+  color: white;
+  text-decoration: none;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 14px rgba(104, 44, 104, 0.22);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.home-hero-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 18px rgba(104, 44, 104, 0.28);
+}
+
+.home-hero-link span {
+  transition: transform 160ms ease;
+}
+
+.home-hero-link:hover span {
+  transform: translateX(3px);
+}
+
+.home-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 720px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

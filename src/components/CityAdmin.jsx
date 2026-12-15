@@ -178,7 +178,7 @@ function CityAdmin() {
                 <tr key={city.id}>
                   <td>{city.name}</td>
                   <td>{city.province}</td>
-                  <td>{city.population}</td>
+                  <td>{city.population?.toLocaleString("en-CA") ?? "-"}</td>
                   <td>
                     <button type="button" onClick={() => openCityDialog(city)}>
                       Edit
