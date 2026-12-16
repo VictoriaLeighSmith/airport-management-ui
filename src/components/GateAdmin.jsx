@@ -146,7 +146,11 @@ function GateAdmin() {
             </select>
           </label>
 
-          {saveError && <p role="alert">{saveError}</p>}
+          {saveError && (
+            <p role="alert">
+              <span className="flight-error-badge">{saveError}</span>
+            </p>
+          )}
 
           <button type="submit" disabled={isSaving}>
             {isSaving ? "Saving…" : "Save Gate"}
@@ -158,7 +162,11 @@ function GateAdmin() {
         </form>
       </dialog>
 
-      {deleteError && <p role="alert">{deleteError}</p>}
+      {deleteError && (
+        <p role="alert">
+          <span className="flight-error-badge">{deleteError}</span>
+        </p>
+      )}
 
       <div className="admin-table-card">
         <table className="admin-table">

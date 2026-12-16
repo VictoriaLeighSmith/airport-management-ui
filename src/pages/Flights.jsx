@@ -97,7 +97,11 @@ function Flights() {
     <section className="flights-page">
       <h2>Flight Board</h2>
 
-      {airportError && <p role="alert">{airportError}</p>}
+      {airportError && (
+        <p role="alert">
+          <span className="flight-error-badge">{airportError}</span>
+        </p>
+      )}
 
       <FlightBoard
         departures={departures}
