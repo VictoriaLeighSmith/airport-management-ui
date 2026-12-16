@@ -1,8 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 
 function FlightsAdmin() {
-  const [flights, setFlights] = useState(null);
-  const [loadError, setLoadError] = useState("");
+  const [flights, setFlights] = useState([]);
   const [flightNumber, setFlightNumber] = useState("");
   const [airlines, setAirlines] = useState([]);
   const [airlineId, setAirlineId] = useState("");
@@ -35,8 +34,8 @@ function FlightsAdmin() {
 
         const flightsFromApi = await response.json();
         setFlights(flightsFromApi);
-      } catch {
-        setLoadError("Could not load flights.");
+      } catch (error) {
+        console.error(error);
       }
     }
 
@@ -195,9 +194,6 @@ function FlightsAdmin() {
     flightDialog.current.showModal();
   }
 
-  if (loadError) return <p>{loadError}</p>;
-  if (flights === null) return <p>Loading flights ...</p>;
-
   return (
     <>
       <button
@@ -311,7 +307,11 @@ function FlightsAdmin() {
             </select>
           </label>
 
-          {gateLoadError && <p role="alert">{gateLoadError}</p>}
+          {gateLoadError && (
+            <p role="alert">
+              <span className="flight-error-badge">{gateLoadError}</span>
+            </p>
+          )}
 
           <label>
             Departure Gate
@@ -386,7 +386,11 @@ function FlightsAdmin() {
             </select>
           </label>
 
-          {saveError && <p role="alert">{saveError}</p>}
+          {saveError && (
+            <p role="alert">
+              <span className="flight-error-badge">{saveError}</span>
+            </p>
+          )}
 
           <button type="submit" disabled={isSaving}>
             {isSaving ? "Saving…" : "Save flight"}
@@ -398,7 +402,11 @@ function FlightsAdmin() {
         </form>
       </dialog>
 
-      {deleteError && <p role="alert">{deleteError}</p>}
+      {deleteError && (
+        <p role="alert">
+          <span className="flight-error-badge">{deleteError}</span>
+        </p>
+      )}
 
       <div className="admin-table-card">
         <table className="admin-table">
