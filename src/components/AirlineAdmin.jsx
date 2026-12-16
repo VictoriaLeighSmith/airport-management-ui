@@ -128,7 +128,11 @@ function AirlineAdmin() {
             />
           </label>
 
-          {saveError && <p role="alert">{saveError}</p>}
+          {saveError && (
+            <p role="alert">
+              <span className="flight-error-badge">{saveError}</span>
+            </p>
+          )}
 
           <button type="submit" disabled={isSaving}>
             {isSaving ? "Saving…" : "Save Airline"}
@@ -140,7 +144,11 @@ function AirlineAdmin() {
         </form>
       </dialog>
 
-      {deleteError && <p role="alert">{deleteError}</p>}
+      {deleteError && (
+        <p role="alert">
+          <span className="flight-error-badge">{deleteError}</span>
+        </p>
+      )}
 
       <div className="admin-table-card">
         <table className="admin-table">
