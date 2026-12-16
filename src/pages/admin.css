@@ -121,6 +121,16 @@
   color: #301a4b;
 }
 
+.flight-error-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid #e9c6d3;
+  border-radius: 12px;
+  background: #f9eaf0;
+  color: #772a49;
+  font-size: 0.875rem;
+}
+
 .admin-table-card {
   overflow: auto;
   border: 1px solid rgb(73 52 93 / 22%);
