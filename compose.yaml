@@ -1,0 +1,38 @@
+services:
+  frontend:
+    build: .
+    ports:
+      - "127.0.0.1:8088:80"
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: "https://github.com/meganhickey/airport-management-api.git#0e947c09fe5dba1d30b050f7c97a70716ed44f09"
+    environment:
+      DB_URL: jdbc:mysql://db:3306/airport_management
+      DB_USER: airside
+      DB_PASSWORD: airside_local_dev
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: airport_management
+      MYSQL_USER: airside
+      MYSQL_PASSWORD: airside_local_dev
+      MYSQL_ROOT_PASSWORD: airside_local_root_dev
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysql --protocol=TCP -h 127.0.0.1 -u "$${MYSQL_USER}" -p"$${MYSQL_PASSWORD}" "$${MYSQL_DATABASE}" -e "SELECT 1"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql_data:
