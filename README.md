@@ -4,7 +4,7 @@ Airside is an airport management app. The public Flight Board shows arrivals
 and departures for a selected airport. The Admin Dashboard lets users manage
 flights, airlines, aircraft, airports, gates, and cities.
 
-[Open Airside](https://d23rgqn190592v.cloudfront.net/) ·
+[Open Airside](https://d1m71d0t9npvdo.cloudfront.net/) ·
 [Spring Boot API repository](https://github.com/meganhickey/airport-management-api)
 
 ## Run locally
