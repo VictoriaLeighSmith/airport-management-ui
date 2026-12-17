@@ -1,16 +1,32 @@
-# React + Vite
+# Airside
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Airside is an airport management app. The public Flight Board shows arrivals
+and departures for a selected airport. The Admin Dashboard lets users manage
+flights, airlines, aircraft, airports, gates, and cities.
 
-Currently, two official plugins are available:
+[Open Airside](https://d23rgqn190592v.cloudfront.net/) ·
+[Spring Boot API repository](https://github.com/meganhickey/airport-management-api)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
 
-## React Compiler
+Start Docker Desktop and run this from the frontend repository:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+docker compose up --build
+```
 
-## Expanding the ESLint configuration
+Open [localhost:8088](http://localhost:8088). Docker Compose starts the React
+frontend, Spring Boot API, and MySQL together. The local database starts empty,
+so use Admin to add test data on your first run.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Run `docker compose down` to stop the app. Your data is saved between runs.
+
+## Deployment
+
+The React build is hosted on Amazon S3 and served through CloudFront.
+The Spring Boot API and MySQL run on EC2.
+
+## Manual testing
+
+See the [manual user story tests](docs/manual-user-story-tests.md) for test
+steps, expected results, and recorded outcomes.
